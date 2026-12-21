@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
+  <defs>
+    <radialGradient id="glow" cx="50%" cy="46%" r="52%">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity="0.16"/>
+      <stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="disc" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#101113"/>
+      <stop offset="1" stop-color="#030303"/>
+    </linearGradient>
+    <linearGradient id="box" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFFFFF"/>
+      <stop offset="1" stop-color="#D8D8D8"/>
+    </linearGradient>
+    <linearGradient id="tape" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#F2B25C"/>
+      <stop offset="1" stop-color="#CE8A2F"/>
+    </linearGradient>
+  </defs>
+
+  <circle cx="128" cy="118" r="112" fill="url(#glow)"/>
+  <circle cx="128" cy="126" r="98" fill="url(#disc)" stroke="#404040" stroke-width="2"/>
+
+  <!-- parcel body and lid -->
+  <rect x="78" y="108" width="100" height="66" rx="10" fill="url(#box)"/>
+  <rect x="70" y="94" width="116" height="26" rx="9" fill="url(#box)"/>
+
+  <!-- lid highlight -->
+  <rect x="78" y="99" width="100" height="3" rx="1.5" fill="#FFFFFF" opacity="0.55"/>
+
+  <!-- amber tape band -->
+  <rect x="117" y="94" width="22" height="80" rx="3" fill="url(#tape)"/>
+
+  <!-- status bead -->
+  <circle cx="193" cy="155" r="6" fill="#66B366"/>
+</svg>
