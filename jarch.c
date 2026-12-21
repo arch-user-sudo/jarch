@@ -19,9 +19,9 @@
  * The palette and typography follow ~/jtupdate/repos/jtsettings and
  * ~/JTLab/config.h: #030303 background, #404040 borders, #E8A03C amber
  * accent by default, #66B366 success green, and the Liberation font.
- * Accent and rainbow mode are driven from outside (launch arguments or
- * JTLab over the control socket); jarch has no appearance settings of
- * its own.
+ * The accent is read from /etc/jt/accent.conf at startup and can still be
+ * overridden from outside (launch arguments or JTLab over the control
+ * socket).
  */
 
 #define _GNU_SOURCE
@@ -409,6 +409,34 @@ static int accent_tick(double t)
         return 0;
     accent_apply(rgb);
     return 1;
+}
+
+/* /etc/jt/accent.conf: either a bare color ("#RRGGBB") or "accent=#RRGGBB".
+ * A '#' line that does not parse as a color is treated as a comment. */
+static void accent_config_load(void)
+{
+    FILE *f = fopen("/etc/jt/accent.conf", "r");
+    if (!f)
+        return;
+    char line[256];
+    while (fgets(line, sizeof line, f)) {
+        char *p = line;
+        while (*p == ' ' || *p == '\t')
+            p++;
+        char *end = p + strlen(p);
+        while (end > p && (end[-1] == '\n' || end[-1] == '\r' ||
+                           end[-1] == ' ' || end[-1] == '\t'))
+            *--end = '\0';
+        if (!strncasecmp(p, "accent=", 7)) {
+            p += 7;
+            while (*p == ' ' || *p == '\t')
+                p++;
+        }
+        unsigned rgb;
+        if (accent_parse(p, &rgb))
+            accent_set(rgb);
+    }
+    fclose(f);
 }
 
 /* Strip a launch accent ('#RRGGBB', --accent COLOR) and "rainbow" args. */
@@ -3880,6 +3908,7 @@ int main(int argc, char **argv)
     signal(SIGCHLD, SIG_DFL);
 
     font_config_load();
+    accent_config_load();
 
     if (!accent_cli(&argc, argv)) {
         usage(argv[0]);
