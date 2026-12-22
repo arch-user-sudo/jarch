@@ -2202,15 +2202,11 @@ static void paint_footer(cairo_t *cr)
 {
     paint_divider(cr, SIDEBAR_W, WIN_H - FOOTER_H, WIN_W - SIDEBAR_W);
 
-    rgba(cr, C_ACCENT, 0.9);
-    cairo_arc(cr, CONTENT_X + 4.0, WIN_H - 18.0, 3.5, 0.0, 2.0 * PI);
-    cairo_fill(cr);
-
     char st[320];
-    snprintf(st, sizeof st, "jarch %s  ·  %s  ·  %d installed  ·  %d known",
-             APP_VERSION, pm_name(), pkg_installed_count(), g_pkg_count);
+    snprintf(st, sizeof st, "%d installed  ·  %d known",
+             pkg_installed_count(), g_pkg_count);
     text_draw(cr, st, 9.0, 500, C_DIM, 0.85,
-              CONTENT_X + 16.0, WIN_H - 26.0, ALIGN_LEFT, 0.3);
+              CONTENT_X, WIN_H - 26.0, ALIGN_LEFT, 0.3);
 
     text_draw(cr, "/ search    tab pages    ctrl+q quit", 8.5, 400,
               C_FAINT, 0.8, WIN_W - 36.0, WIN_H - 25.0, ALIGN_RIGHT, 0.2);
@@ -2620,10 +2616,6 @@ static void page_about(cairo_t *cr)
     snprintf(count, sizeof count, "%d", pkg_installed_count());
     about_system_row(cr, x + 20.0, cy + 106.0, w - 40.0,
                      "INSTALLED PACKAGES", count);
-
-    text_draw(cr, "Wayland  \xC2\xB7  cairo  \xC2\xB7  Pango  \xC2\xB7  no GTK, no Qt",
-              9.0, 400, C_FAINT, 0.8,
-              x, top + 358.0 + sy, ALIGN_LEFT, 0.3);
 
     g_hit_clip_top = -1.0;
     g_hit_clip_bottom = -1.0;
